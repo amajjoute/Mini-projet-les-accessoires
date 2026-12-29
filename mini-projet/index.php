@@ -31,8 +31,12 @@
             <?php foreach($showInfoTables as $showInfoTable): ?>
                 <tr>
                     <td>|    <?= (string) e($showInfoTable['nom']) ?></td>
-                    <td>    |   <?= (string) e($showInfoTable['prix_jour']) ?>     |</td>
-                    <td><?= (string) e($showInfoTable['stock']) ?>     |</td>
+                    <td>    |   <?= (string) e($showInfoTable['prix_jour'] / 100) ?>     |</td>
+                    <?php if (!empty($showInfoTable['stock'])): ?>
+                        <td><?= (string) e($showInfoTable['stock']) ?>     |</td>
+                    <?php else: ?>
+                        <td>Rupture     |</td></td>
+                    <?php endif; ?>
                 </tr><br>
             <?php endforeach; ?>
         </tbody>
